@@ -15,4 +15,22 @@ export const handlers = [
                 city: 'Paris',
             })
         }),
+
+    // Simuler GET /api/posts
+    http.get('/api/posts', () => {
+        return HttpResponse.json([
+            { id: 1, title: 'Article 1', body: 'Contenu article 1' },
+            { id: 2, title: 'Article 2', body: 'Contenu article 2' },
+            { id: 3, title: 'Article 3', body: 'Contenu article 3' },
+        ])
+    }),
+
+    // Simuler DELETE /api/posts/:id
+    http.delete('/api/posts/:id', ({ params }) => {
+        const { id } = params
+        return HttpResponse.json({
+            id: parseInt(id),
+            deleted: true
+        })
+    })
 ]
